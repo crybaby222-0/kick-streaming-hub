@@ -5,7 +5,7 @@ export function SiteHeader() {
     <header className="top">
       <Link to="/" className="brand">KiCk</Link>
       <nav aria-label="Principal">
-        <Link to="/" activeOptions={{ exact: true }}>Início</Link>
+        <Link to="/" activeOptions={{ exact: true }}>Entrar</Link>
         <Link to="/status">Status</Link>
         <Link to="/suporte">Suporte</Link>
       </nav>
