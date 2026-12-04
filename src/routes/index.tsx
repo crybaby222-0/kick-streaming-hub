@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { LoginForm } from "@/components/kick/LoginForm";
 
 export const Route = createFileRoute("/")({
@@ -17,9 +17,6 @@ function Entrar() {
       <div className="eyebrow">Painel</div>
       <h2>Entrar</h2>
       <LoginForm dono={false} />
-      <p className="mono" style={{ fontSize: 13, marginTop: 24 }}>
-        É o dono? <Link to="/admin">Entrar no painel do dono</Link>
-      </p>
     </section>
   );
 }
