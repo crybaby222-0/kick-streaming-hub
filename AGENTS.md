@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Painel KiCk
+- Visual: classes do tema do kickbotinfo (no fim de src/styles.css) e tokens --bg/--fg/...; shadcn tokens apontam para eles. Why: o site deve ser idêntico ao kickbotinfo.
+- Login próprio por telefone + código WhatsApp (tabelas usuarios/sessoes), não Supabase Auth. Why: regra do plano, sem e-mail nem senha.
+- Tabelas públicas só têm grant para service_role e RLS sem políticas; todo acesso passa por server functions/rotas. Why: auth própria, nada exposto ao navegador.
+- Bot online = batida há no máximo 90 s (src/lib/status.server.ts). Why: regra 10 do plano.

@@ -1,0 +1,22 @@
+create table public.usuarios (id uuid primary key default gen_random_uuid(), telefone text not null unique, banido boolean not null default false, criado_em timestamptz not null default now());
+create table public.codigos_verificacao (id uuid primary key default gen_random_uuid(), telefone text not null, hash text not null, expira_em timestamptz not null, tentativas int not null default 0, ip text, entregue boolean not null default false, criado_em timestamptz not null default now());
+create index on public.codigos_verificacao (telefone, criado_em);
+create table public.sessoes (id uuid primary key default gen_random_uuid(), usuario_id uuid not null references public.usuarios(id) on delete cascade, token_hash text not null unique, csrf text not null, admin boolean not null default false, expira_em timestamptz not null, criado_em timestamptz not null default now());
+create table public.admins (telefone text primary key, totp_segredo_cifrado text, totp_ativo boolean not null default false, criado_em timestamptz not null default now());
+create table public.bots (id uuid primary key default gen_random_uuid(), nome text not null, numero text, tipo text not null check (tipo in ('grupo','verify')), segredo_cifrado text not null, ultima_batida timestamptz, capacidade int not null default 50, pausado boolean not null default false, conectado boolean not null default false, info jsonb not null default '{}', criado_em timestamptz not null default now());
+create table public.grupos (id uuid primary key default gen_random_uuid(), usuario_id uuid not null references public.usuarios(id) on delete cascade, bot_id uuid references public.bots(id), jid text, link text not null, codigo_convite text not null, nome text, participantes int, status text not null default 'validating' check (status in ('validating','joining','pending','active','suspended','removed','rejected','failed')), ativado_em timestamptz, vence_em timestamptz, aviso_enviado boolean not null default false, motivo text, criado_em timestamptz not null default now());
+create index on public.grupos (usuario_id); create index on public.grupos (codigo_convite); create index on public.grupos (jid);
+create table public.grupos_banidos (id uuid primary key default gen_random_uuid(), jid text, codigo_convite text, telefone text, motivo text, criado_em timestamptz not null default now());
+create table public.ordens (id uuid primary key default gen_random_uuid(), bot_id uuid not null references public.bots(id) on delete cascade, tipo text not null check (tipo in ('send_code','invite_info','join','leave','suspend','resume','notice')), payload jsonb not null default '{}', status text not null default 'pendente' check (status in ('pendente','enviada','ok','erro','expirada')), tentativas int not null default 0, enviada_em timestamptz, resultado jsonb, criado_em timestamptz not null default now());
+create index on public.ordens (bot_id, status);
+create table public.renovacoes (id uuid primary key default gen_random_uuid(), grupo_id uuid not null references public.grupos(id) on delete cascade, vence_antes timestamptz, vence_depois timestamptz not null, criado_em timestamptz not null default now());
+create table public.auditoria (id uuid primary key default gen_random_uuid(), ator text not null, acao text not null, alvo text, detalhes jsonb not null default '{}', criado_em timestamptz not null default now());
+create table public.configuracoes (chave text primary key, valor jsonb not null, atualizado_em timestamptz not null default now());
+insert into public.configuracoes (chave, valor) values
+('min_membros','10'),('duracao_dias','15'),('tolerancia_dias','3'),('janela_renovacao_dias','3'),('aviso_horas','24'),('lotacao_padrao','50'),('grupos_por_conta','5'),('codigo_validade_min','5'),('codigo_tentativas','5'),('codigos_hora_numero','3'),('codigos_hora_ip','10'),('codigo_intervalo_s','30'),('sessao_dias','30'),('sessao_admin_horas','12'),
+('doacao','{"ativo":false,"texto":"","link":"","onde":[]}');
+do $$ declare t text; begin
+ foreach t in array array['usuarios','codigos_verificacao','sessoes','admins','bots','grupos','grupos_banidos','ordens','renovacoes','auditoria','configuracoes'] loop
+  execute format('grant all on public.%I to service_role', t);
+  execute format('alter table public.%I enable row level security', t);
+ end loop; end $$;
