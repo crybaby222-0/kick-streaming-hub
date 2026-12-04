@@ -10,7 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
+import { Route as KctOwnerRouteImport } from './routes/kct-owner'
 import { Route as StatusRouteImport } from './routes/status'
 import { Route as SuporteRouteImport } from './routes/suporte'
 
@@ -19,9 +19,9 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+const KctOwnerRoute = KctOwnerRouteImport.update({
+  id: '/kct-owner',
+  path: '/kct-owner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatusRoute = StatusRouteImport.update({
@@ -37,34 +37,34 @@ const SuporteRoute = SuporteRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/kct-owner': typeof KctOwnerRoute
   '/status': typeof StatusRoute
   '/suporte': typeof SuporteRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/kct-owner': typeof KctOwnerRoute
   '/status': typeof StatusRoute
   '/suporte': typeof SuporteRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
+  '/kct-owner': typeof KctOwnerRoute
   '/status': typeof StatusRoute
   '/suporte': typeof SuporteRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/status' | '/suporte'
+  fullPaths: '/' | '/kct-owner' | '/status' | '/suporte'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/status' | '/suporte'
-  id: '__root__' | '/' | '/admin' | '/status' | '/suporte'
+  to: '/' | '/kct-owner' | '/status' | '/suporte'
+  id: '__root__' | '/' | '/kct-owner' | '/status' | '/suporte'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
+  KctOwnerRoute: typeof KctOwnerRoute
   StatusRoute: typeof StatusRoute
   SuporteRoute: typeof SuporteRoute
 }
@@ -78,11 +78,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
+    '/kct-owner': {
+      id: '/kct-owner'
+      path: '/kct-owner'
+      fullPath: '/kct-owner'
+      preLoaderRoute: typeof KctOwnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/status': {
@@ -104,7 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
+  KctOwnerRoute: KctOwnerRoute,
   StatusRoute: StatusRoute,
   SuporteRoute: SuporteRoute,
 }
